@@ -5,6 +5,7 @@ int lisLength(const std::vector<int> &nums)
 
     for (int x : nums)
     {
+        // Upper bound for longest non-decreasing subsequence
         auto it = std::lower_bound(tails.begin(), tails.end(), x);
         if (it == tails.end())
         {

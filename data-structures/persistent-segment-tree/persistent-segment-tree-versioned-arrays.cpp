@@ -1,3 +1,12 @@
+/*
+ * Indexing:
+ * - 0-indexed: 'tree' (with tree[0] as a dummy null node) and 'roots'
+ *   (roots[0] is the initial root for version 0, initialized from 'arr').
+ * - 1-indexed: 'arr' (logical size n = arr.size() - 1), segment ranges [l, r],
+ *   update index 'pos', and query bounds [l, r].
+ */
+
+
 // Persistent Segment Tree (PST) implementation working with versioned arrays.
 class PersistentSegmentTree
 {
@@ -86,13 +95,14 @@ public:
         roots.push_back(build(arr, 1, n));
     }
 
-    // Updates an existing version at position 'pos' with 'val', modifies that version in-place, and returns a version identifier/status integer.
+    // Updates an existing version at position 'pos' with 'val', modifies that version and create new one (or in-place), and returns a version identifier/status integer.
     int update_version(int version, int pos, int val)
     {
         if (version < 0 || version >= roots.size() || pos < 1 || pos > n)
             return -1;
         int new_root = update(roots[version], 1, n, pos, val);
-        roots[version] = new_root;
+        // roots[version] = new_root; // to update version in-place
+        roots.push_back(new_root); // to create new version
         return roots.size() - 1;
     }
 
